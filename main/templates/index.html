@@ -1,0 +1,50 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+    <meta charset="UTF-8">
+    <title>Գրանցման ձև</title>
+</head>
+<body>
+    <h2>Գրանցման ձև</h2>
+
+    <form method="POST" onsubmit="return validatePasswords()">
+        {% csrf_token %}
+        
+        <label for="first_name">Անուն:</label><br>
+        <input type="text" id="first_name" name="First_Name" required><br><br>
+
+        <label for="last_name">Ազգանուն:</label><br>
+        <input type="text" id="last_name" name="Last_Name" required><br><br>
+
+        <label for="email">Էլ. փոստ:</label><br>
+        <input type="email" id="email" name="Email" required><br><br>
+
+        <label for="password">Գաղտնաբառ:</label><br>
+        <input type="password" id="password" name="Password" required><br><br>
+
+        <label for="confirm_password">Կրկնել գաղտնաբառը:</label><br>
+        <input type="password" id="confirm_password" name="Again_Password" required><br><br>
+
+        <button type="submit">Գրանցվել</button>
+    </form>
+
+    {% if form.errors %}
+      <div style="color: red;">
+          {{ form.errors }}
+      </div>
+    {% endif %}
+
+    <script>
+      function validatePasswords() {
+          const pass = document.getElementById("password").value;
+          const confirm = document.getElementById("confirm_password").value;
+          if (pass !== confirm) {
+              alert("Գաղտնաբառերը չեն համընկնում։");
+              return false;
+          }
+          return true;
+      }
+    </script>
+</body>
+</html>
